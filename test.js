@@ -1,6 +1,6 @@
 const { test } = require('bare-tap')
-const { Window, View } = require('bare-native')
 const AbortController = require('bare-abort-controller')
+const { Window, View } = require('#test/helpers')
 const AnimationFrameProvider = require('.')
 const { requestAnimationFrame, cancelAnimationFrame, afterAnimationFrame } = AnimationFrameProvider
 
