@@ -2,14 +2,22 @@ const AppKitWindow = require('bare-app-kit/window')
 const AppKitView = require('bare-app-kit/view')
 
 const STYLE_MASK =
-  AppKitWindow.STYLE_MASK.TITLED |
-  AppKitWindow.STYLE_MASK.CLOSABLE |
-  AppKitWindow.STYLE_MASK.MINIATURIZABLE |
-  AppKitWindow.STYLE_MASK.RESIZABLE
+  AppKitWindow.StyleMask.Titled |
+  AppKitWindow.StyleMask.Closable |
+  AppKitWindow.StyleMask.Miniaturizable |
+  AppKitWindow.StyleMask.Resizable
 
 exports.Window = class Window {
   constructor(width, height) {
-    this.native = new AppKitWindow({ width, height, styleMask: STYLE_MASK })
+    this.native = new AppKitWindow(
+      0,
+      0,
+      width,
+      height,
+      STYLE_MASK,
+      AppKitWindow.BackingStoreType.Buffered,
+      false
+    )
     this.native.center()
   }
 
