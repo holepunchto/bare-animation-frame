@@ -4,7 +4,7 @@ const WinUICanvas = require('bare-win-ui/canvas')
 exports.Window = class Window {
   constructor(width, height) {
     this.native = new WinUIWindow()
-    this.native.resizeClient(width, height)
+    this.native.appWindow.resizeClient(width, height)
   }
 
   content(view) {

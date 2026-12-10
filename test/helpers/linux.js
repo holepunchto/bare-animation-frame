@@ -1,10 +1,14 @@
+const GTKApplication = require('bare-gtk/application')
 const GTKWindow = require('bare-gtk/window')
 const GTKFixed = require('bare-gtk/fixed')
 
 exports.Window = class Window {
   constructor(width, height) {
     this.native = new GTKWindow()
-    this.native.defaultSize = [width, height]
+    this.native.defaultWidth = width
+    this.native.defaultHeight = height
+
+    GTKApplication.getDefault().addWindow(this.native)
   }
 
   content(view) {
